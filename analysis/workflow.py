@@ -1,5 +1,5 @@
-import numpy as np
 import pandas as pd
+
 from .domain import validate
 
 
@@ -15,7 +15,7 @@ def analyze(df, *, out, plt):
     )
     features = pd.get_dummies(features).astype(float)
     z = StandardScaler().fit_transform(features.fillna(features.median()))
-    from scipy.cluster.hierarchy import linkage, dendrogram, cut_tree
+    from scipy.cluster.hierarchy import cut_tree, dendrogram, linkage
 
     tree = linkage(z, method="ward")
     df["cluster"] = cut_tree(tree, n_clusters=10).ravel()
